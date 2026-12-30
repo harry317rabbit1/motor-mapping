@@ -1,5 +1,7 @@
 # 多层矩阵与聚类
 
+**简体中文** | [English](README.en.md) · [项目总览](../README.md)
+
 在工作副本上运行，保存结果和输入文件分开归档。PCA 和 k-means 需要 Statistics and Machine Learning Toolbox。表的顺序即第三维顺序；先排除目录页、注释页，核对所有工作表的肌肉、位置与方向。
 
 1. `prepare/date41211form.m` 为每块肌肉从各工作表读取固定 12×11 区域（C3:M14 至 C101:M112，起始行每次加 14）。每个 MAT 文件的变量为 `dataMatrix`。独立工具 `form_level_matrix.m` 将单列 132 个数按行重排。

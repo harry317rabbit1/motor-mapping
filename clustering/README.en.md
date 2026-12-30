@@ -1,0 +1,11 @@
+# Multilayer matrices and clustering
+
+[简体中文](README.md) | **English** · [Project overview](../README.en.md)
+
+Run the scripts on working copies and archive outputs separately from inputs. PCA and k-means require MATLAB's Statistics and Machine Learning Toolbox. Worksheet order determines layer order along the third dimension. Exclude index and notes sheets, then check that the muscles, spatial positions, and grid orientations match across all worksheets.
+
+1. **Prepare the matrices.** For each muscle, `prepare/date41211form.m` reads a fixed 12 × 11 block from every worksheet. The blocks run from `C3:M14` to `C101:M112`, with the starting row increasing by 14 each time. Each MAT file contains a variable named `dataMatrix`. The standalone utility `form_level_matrix.m` reshapes a single column of 132 values into a grid, filling one row at a time.
+2. **Choose the input scale.** For unstandardized values, use `analysis/PCAK_mean.m`. For standardized values, run `prepare/date41211form_Zscore.m` to generate `zScoreMatrix` for the `analysis/x0_*` scripts. The two types of MAT files are not interchangeable. Separate scripts plot principal component contributions, cluster profiles, or Pearson correlations.
+3. **Evaluate cluster counts.** The scripts in `evaluation/` use the unstandardized data to assess the elbow, Davies–Bouldin index, and silhouette coefficient. Removing positions that are zero across all layers changes the set of observations, so do not transfer the selected cluster count directly to that analysis. Interpret silhouette coefficients only for k ≥ 2. The number of clusters must not exceed the number of valid positions. For reproducible runs, set and record a random seed first, e.g., `rng(42,'twister')`.
+
+**Historical implementation to verify:** Standardization writes NaN at positions that are zero across all layers. Some `x0` scripts check only for all-zero positions, so this check misses NaNs. Inspect nonfinite values, constant layers, and the zero mask before running the analysis. If values are missing, confirm which positions to exclude and how to restore them to the grid rather than automatically filling them with zeros. This archive neither changes the missing-data policy nor specifies an optimal cluster count.

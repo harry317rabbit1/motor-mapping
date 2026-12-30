@@ -1,0 +1,11 @@
+# Spatial analysis
+
+[简体中文](README.md) | **English** · [Project overview](../README.en.md)
+
+These scripts are independent, optional tools. Add only the directory you need to the MATLAB search path, then switch to a temporary working directory outside the repository. Use copies of your inputs because some interactive tools write results to the selected folder.
+
+- **Grading — `grading/level_transfer_work.m`.** Reads B2:L13 from eight workbooks covering the shoulder, wrist, metacarpophalangeal joint, and elbow on both sides. It calls `process_data` in the same directory separately for each direction. This version sets negative values to 0, excludes 0 and 1, and groups the top 20 values into grades of five values each. The original algorithm matches by value. Manually check ties, values that coincide with grade labels, and incomplete groups. Do not feed in behavioral workbooks with a different grid without first aligning the coordinates.
+- **Grade maps — `levels/`.** Plot a single grade map or combine workbooks on the same grid by averaging, accumulation, or interactive overlay. Keep only the inputs for the current run in the folder so that previous results do not enter the next overlay.
+- **Spatial plots — `spatial/`.** Pass a 12 × 11 matrix of type `double` to `bubble_map(Z)` or `left_right_laterality(Z)` in place of the numeric values embedded in earlier scripts. The latter interpolates the supplied values for display; it does not calculate a laterality index. `contour_v3` accepts a 13 × 11 matrix. Both text-based matrix inputs now use restricted numeric parsing.
+- **Topography — `topographic_area` and `topographic_map`.** Both read `averageOfAUCs.xlsx` from subfolders of the selected directory. The former reads A1:K12 from sheets 1 and 5 and uses the **13th** largest value after smoothing as the threshold, not the fifth as stated in the code comment. Check the grid, channel assignments, and orientation.
+- **Normalization — `normalization/`.** Standardizes each worksheet separately. The original `zscore` script is now called `standardize_auc_sheets` to avoid shadowing the mathematical function of the same name. The legacy `Min_Max` script reads only A1:J12 (10 columns). Check both the cell range and the dynamic range of the values before use. Do not assume compatibility with plots that require 11 columns.
