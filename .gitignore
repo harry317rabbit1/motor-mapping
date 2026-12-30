@@ -1,0 +1,18 @@
+# Only reviewed source and documentation belong here.
+*
+!*/
+!/.gitignore
+!/.gitattributes
+!README.md
+!*.m
+!*.py
+!*.ijm
+data/
+raw/
+outputs/
+results/
+local/
+.env*
+.venv/
+.Rproj.user/
+__pycache__/
